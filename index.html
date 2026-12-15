@@ -221,6 +221,7 @@ body{ background:var(--greige); color:var(--body); font-family:var(--ko); font-s
   .hero{ padding-top:22px; }
   .hero .mnbig{ display:none; }
   .price .pic{ order:-1; max-width:420px; }
+  .hero .ph img{ aspect-ratio:900/530; } /* 모바일 사진 비율 그대로(코드 검토 #2) */
 }
 @media (max-width:439.98px){
   .hero .btns, .visit .btns{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
@@ -527,6 +528,7 @@ body{ background:var(--greige); color:var(--body); font-family:var(--ko); font-s
     if(!('IntersectionObserver' in window) || document.visibilityState==='hidden'){ items.forEach(show); return; }
     items.forEach(function(el){ if(el.getBoundingClientRect().top < window.innerHeight){ show(el); } });
   }, 1600);
+  setInterval(function(){ items.forEach(function(el){ if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight){ show(el); } }); }, 700); /* rAF가 멈춰도 지나친 요소 보정(코드 검토 #1) */
   var tk=false;
   window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; items.forEach(function(el){ if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight){ show(el); } }); }); },{passive:true});
 
